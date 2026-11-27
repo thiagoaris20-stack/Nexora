@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>NEXORA | Educación con IA</title>
+<style>
+:root{--purple:#7547e8;--blue:#3188ee;--ink:#24213a;--muted:#77758a;--line:#e9e7f2;--bg:#f8f9ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px;background:linear-gradient(100deg,var(--purple),var(--blue));color:transparent;background-clip:text}
+nav{display:flex;gap:7px;flex-wrap:wrap}button,.tab{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}
+.tab{background:#fff;color:#5e5a70}.tab.active{background:linear-gradient(100deg,var(--purple),var(--blue));color:white}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.hero{background:linear-gradient(115deg,#7547e8,#3188ee);border-radius:24px;color:white;padding:28px;margin-bottom:22px;box-shadow:0 14px 35px #6845d522}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.hero p{margin:0;opacity:.94}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #30206008}
+h2{margin:0 0 8px}p.sub{color:var(--muted);margin:0 0 18px}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input,textarea,select{width:100%;border:1px solid #dedbea;border-radius:12px;padding:13px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.primary{background:linear-gradient(100deg,var(--purple),var(--blue));color:white;padding:13px 19px;margin-top:14px}
+.secondary{background:#f1edff;color:#6842cf;margin-top:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.result{white-space:pre-wrap;line-height:1.65;margin-top:20px;padding:18px;background:#faf9ff;border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.upload{border:2px dashed #c9baf5;border-radius:14px;padding:16px;background:#fbfaff}
+.preview{max-width:100%;max-height:220px;display:none;margin-top:12px;border-radius:12px}
+.hidden{display:none}.status{color:var(--muted);font-size:14px;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:13px}
+@media(max-width:620px){.nav{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1;padding:10px 8px}.panel{padding:17px}.hero{padding:23px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">NEXORA</div><nav>
+<button class="tab active" data-view="learn">Aprende</button>
+<button class="tab" data-view="research">Investigación</button>
+<button class="tab" data-view="practice">Práctica</button>
+<button class="tab" data-view="exam">Exámenes</button>
+</nav></div></header>
+<main>
+<section class="hero"><h1>Aprende sin límites.</h1><p>Tu espacio de aprendizaje con inteligencia artificial.</p></section>
+
+<section id="learn" class="panel view">
+<h2>¿Qué quieres aprender?</h2><p class="sub">Escribe un tema o adjunta una foto de un ejercicio que no entiendas.</p>
+<label for="topic">Tema o pregunta</label><textarea id="topic" placeholder="Ejemplo: explícame cómo sumar fracciones..."></textarea>
+<label>Fotografía (opcional)</label><div class="upload">
+<input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="status">Puedes adjuntar una foto clara de tu ejercicio, libro o apuntes.</div>
+<img id="preview" class="preview" alt="Vista previa de la imagen">
+</div>
+<label for="level">Nivel educativo</label><select id="level"><option>Primaria</option><option selected>Secundaria</option><option>Bachillerato</option><option>Universidad</option><option>Otro</option></select>
+<div class="actions"><button class="primary" id="lessonBtn">Preparar mi clase</button><button class="secondary" id="reexplainBtn">No entendí, explícame otra vez</button></div>
+<div id="lessonResult" class="result hidden"></div>
+</section>
+
+<section id="research" class="panel view hidden">
+<h2>Investigación</h2><p class="sub">Organiza una investigación educativa con ayuda de NEXORA.</p>
+<label for="researchTopic">¿Qué quieres investigar?</label><textarea id="researchTopic" placeholder="Ejemplo: causas y consecuencias de la Revolución Industrial"></textarea>
+<button class="primary" id="researchBtn">Investigar</button><div id="researchResult" class="result hidden"></div>
+</section>
+
+<section id="practice" class="panel view hidden">
+<h2>Práctica</h2><p class="sub">Genera cinco ejercicios para reforzar lo aprendido.</p>
+<label for="practiceTopic">Tema</label><input id="practiceTopic" placeholder="Ejemplo: multiplicación de decimales">
+<button class="primary" id="practiceBtn">Crear 5 ejercicios</button><div id="practiceResult" class="result hidden"></div>
+</section>
+
+<section id="exam" class="panel view hidden">
+<h2>Exámenes</h2><p class="sub">Prepara una evaluación y después solicita su corrección.</p>
+<label for="examTopic">Tema del examen</label><input id="examTopic" placeholder="Tema que se evaluará">
+<label for="examCount">Cantidad de preguntas</label><input id="examCount" type="number" min="1" max="40" value="10">
+<label for="examInstructions">Instrucciones adicionales (opcional)</label><textarea id="examInstructions" placeholder="Ejemplo: incluye 5 preguntas de selección múltiple y 5 de desarrollo."></textarea>
+<button class="primary" id="examBtn">Preparar examen</button><div id="examResult" class="result hidden"></div>
+<label for="answers">Tus respuestas</label><textarea id="answers" placeholder="Escribe tus respuestas numeradas..."></textarea>
+<button class="secondary" id="gradeBtn">Corregir mis respuestas</button><div id="gradeResult" class="result hidden"></div>
+</section>
+</main>
+<footer>NEXORA · Aprende, practica y descubre.</footer>
+<script>
+let lastLesson="", lastExam="";
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+ document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));$(btn.dataset.view).classList.remove("hidden");
+}));
+$("photo").addEventListener("change",()=>{
+ const file=$("photo").files[0], preview=$("preview");
+ if(!file){preview.style.display="none";return}
+ if(file.size>8*1024*1024){alert("La imagen debe pesar menos de 8 MB.");$("photo").value="";return}
+ preview.src=URL.createObjectURL(file);preview.style.display="block";
+});
+async function imageData(){
+ const file=$("photo").files[0];if(!file)return "";
+ return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+}
+async function request(path,body,resultId,field){
+ const box=$(resultId);box.classList.remove("hidden");box.textContent="NEXORA está trabajando...";
+ try{
+  const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"No se pudo completar la solicitud.");
+  box.textContent=data[field]||"No se recibió contenido.";
+  return data[field]||"";
+ }catch(e){box.textContent="No se pudo completar la solicitud: "+e.message;return "";}
+}
+$("lessonBtn").onclick=async()=>{
+ const topic=$("topic").value.trim(), imageDataUrl=await imageData();
+ if(!topic&&!imageDataUrl){alert("Escribe un tema o adjunta una fotografía.");return}
+ lastLesson=await request("/api/lesson",{topic,level:$("level").value,imageDataUrl},"lessonResult","lesson");
+};
+$("reexplainBtn").onclick=async()=>{
+ if(!lastLesson){alert("Primero prepara una clase.");return}
+ lastLesson=await request("/api/reexplain",{topic:$("topic").value,previousLesson:lastLesson},"lessonResult","lesson");
+};
+$("researchBtn").onclick=()=>request("/api/research",{topic:$("researchTopic").value},"researchResult","research");
+$("practiceBtn").onclick=()=>request("/api/exercises",{topic:$("practiceTopic").value,level:$("level").value},"practiceResult","exercises");
+$("examBtn").onclick=async()=>{
+ lastExam=await request("/api/exam",{topic:$("examTopic").value,count:Number($("examCount").value),examInstructions:$("examInstructions").value},"examResult","exam");
+};
+$("gradeBtn").onclick=()=>request("/api/grade",{topic:$("examTopic").value,exam:lastExam,answers:$("answers").value,gradingScale:"0 a 100"},"gradeResult","grade");
+</script>
+</body>
+</html>
