@@ -173,7 +173,7 @@ Distingue hechos conocidos de datos que deban verificarse. No inventes enlaces n
   }
 });
 
-app.get("*", (_req, res) => {
+app.get("/{*splat}", (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
